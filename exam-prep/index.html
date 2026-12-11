@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Держіспит ФК — Питання та відповіді (1–90)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      color: #1e293b;
+      line-height: 1.48;
+      font-size: 15px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #7c3aed 100%);
+      color: #ffffff;
+      padding: 12px 12px 10px;
+      box-shadow: 0 2px 12px rgba(37, 99, 235, 0.25);
+    }
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .header-inner h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .header-inner p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto 30px;
+      padding: 0 6px;
+    }
+
+    .toolbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px;
+      margin: 0 -6px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    input[type="text"] {
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: #1e293b;
+      background: #f8fafc;
+      outline: none;
+      flex: 1;
+      min-width: 170px;
+    }
+    input[type="text"]:focus, select:focus {
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+
+    select {
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 8px;
+      color: #1e293b;
+      background: #eff6ff;
+      outline: none;
+      max-width: 145px;
+    }
+
+    .btn {
+      font-family: Arial, sans-serif;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .search-status {
+      font-size: 0.78rem;
+      color: #475569;
+      font-weight: 600;
+      padding: 0 2px 6px;
+    }
+
+    .qa-card {
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .qa-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .q-num {
+      font-weight: 700;
+      color: #1d4ed8;
+      font-size: 0.84rem;
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .q-answer {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.91rem;
+      color: #1e293b;
+    }
+    .q-answer p {
+      margin: 0 0 5px;
+    }
+    .q-answer p:last-child {
+      margin-bottom: 0;
+    }
+    .md-list {
+      margin: 4px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .md-list li {
+      margin: 3px 0;
+      padding-left: 2px;
+    }
+    .md-num {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .md-key {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 10px;
+      color: #64748b;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    @media print {
+      .toolbar, .search-status { display: none; }
+      body { background: #ffffff; }
+      .qa-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Держіспит ФК — Питання та відповіді (1–90)</h1>
+      <p>ЛДУФК ім. І. Боберського • Спеціальність А4 / 014.11 «Середня освіта (фізична культура)»</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="Пошук по словах (напр. аутизм, пульс, спина)..." />
+      <button class="btn" id="clearBtn" style="display:none;">✕</button>
+      <select id="questionSelect" title="Вибрати питання">
+        <option value="all">№ Усі (1–90)</option>
+      </select>
+    </div>
+    <div class="search-status" id="searchStatus"></div>
+
+    <div id="listContainer"></div>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    let hideAnswers = false;
+
+    // Групи синонімів та споріднених понять для розумного пошуку при перефразуванні
+    const SYNONYM_GROUPS = [
+      ['пульс', 'чсс', 'серц', 'руф', 'тиск'],
+      ['розтяж', 'стретч', 'гнучк', 'амплітуд', 'шпагат'],
+      ['спритн', 'координац', 'рівноваг', 'баланс', 'ромберг', 'фламінг'],
+      ['травм', 'ушкодж', 'перша допомог', 'домедич', 'безпек', 'перелом', 'вивих'],
+      ['аутизм', 'аутич', 'рас'],
+      ['гіперактив', 'сдуг', 'дефіцит уваг'],
+      ['зір', 'очі', 'оч', 'сліп', 'незряч', 'сітківк', 'міопі'],
+      ['слух', 'глух', 'нечуюч', 'вестибуляр'],
+      ['оцін', 'бал', 'шкал', 'контрол', 'нормати'],
+      ['постав', 'сутул', 'спин', 'хребет', 'кіфоз', 'сколіоз', 'стін'],
+      ['ваг', 'мас', 'ожирін', 'надмірн', 'дефіцит', 'недостатн', 'худор'],
+      ['віджиман', 'згинан', 'розгинан', 'рук'],
+      ['скакалк', 'роуп', 'скіппінг'],
+      ['велосипед', 'спінбайк', 'сайкл'],
+      ['вод', 'басейн', 'аквафітнес', 'аквааероб', 'плаван'],
+      ['фітбол', 'мяч', 'м’яч'],
+      ['степ', 'платформ', 'аеробік'],
+      ['петл', 'trx', 'підвісн'],
+      ['дисертац', 'магістер', 'науков', 'дослідж', 'гіпотез', 'об’єкт', 'предмет'],
+      ['статистик', 'достовірн', 'стюдент', 'середн', 'варіац', 'кореляц', 'вибірк'],
+      ['плагіат', 'доброчесн', 'чесн', 'корупц', 'fair play'],
+      ['конспект', 'план урок', 'структур урок', 'частин урок', 'омв'],
+      ['медгруп', 'смг', 'спеціальн медич', 'звільнен'],
+      ['асистент', 'супровід', 'кппс', 'іпр', 'інклюз', 'ооп'],
+      ['діти', 'школяр', 'учн', 'учениц', 'дитин', 'підліт'],
+      ['польщ', 'польськ', 'eurofit', 'хромінськ', 'зухор'],
+      ['патріот', 'козац', 'джур', 'народн ігр', 'хортинг'],
+      ['конфлікт', 'сварк', 'стрес', 'вигоран', 'авторитет', 'спілкуван'],
+      ['мотивац', 'грамотн', 'вайтхед', 'самооцінк', 'якість жит'],
+      ['нуш', 'модельн програм', 'варіативн модул', 'баженков'],
+      ['біг', 'витривал', 'втом', 'дихан', 'аероб'],
+      ['швидк', 'реакц', 'старт', 'прискорен'],
+      ['сил', 'гантел', 'присідан', 'планк', 'вибухов', 'швидкісно-сил']
+    ];
+
+    const STOP_WORDS = new Set(['про', 'для', 'під', 'час', 'при', 'або', 'та', 'що', 'як', 'які', 'яка', 'який', 'це', 'чи', 'на', 'в', 'у', 'з', 'із', 'до', 'від', 'по', 'за', 'не']);
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/['’`ʼ]/g, '')
+        .replace(/[^а-яіїєґa-z0-9\s-]/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function stemUk(word) {
+      if (word.length <= 4) return word;
+      return word.replace(/(ами|ями|ого|ої|ому|ою|ими|іми|ати|яти|ути|ити|ість|ості|істю|ння|ття|ів|їв|ей|их|ій|ах|ях|ом|ем|ою|ею|ам|ям|ий|ій|ої|ої|а|я|у|ю|и|і|о|е)$/i, '');
+    }
+
+    function expandToken(token) {
+      const st = stemUk(token);
+      const variants = new Set([token, st]);
+      SYNONYM_GROUPS.forEach(group => {
+        const hit = group.some(g => token.includes(g) || st.includes(g) || g.includes(st));
+        if (hit) {
+          group.forEach(g => variants.add(g));
+        }
+      });
+      return Array.from(variants).filter(v => v.length >= 2);
+    }
+
+    function getBlockInfo(blockId) {
+      return window.EXAM_BLOCKS.find(b => b.id === blockId) || { name: blockId };
+    }
+
+    function formatMarkdown(raw, accent) {
+      const safe = (raw || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      const highlightInline = (s) => {
+        return s
+          .replace(/(^|\s)(План відповіді:|Увага:|Безпека[^:]*:|Дозування[^:]*:|Контроль[^:]*:|Методи:|Вправи:|ОМВ[^:]*:|ДЗ:|Засоби:|Прогресія:|Індивідуалізація:|Оцінювання:|Переваги:|Види:)/g,
+            '$1<span class="md-key">$2</span>')
+          .replace(/([А-ЯІЇЄҐA-Z][а-яіїєґa-zА-ЯІЇЄҐA-Z0-9\s/’'-]{1,32}?)\s—\s/g,
+            '<span class="md-key">$1</span> — ');
+      };
+
+      const splitLines = (s) => {
+        return s
+          // Переносимо підзаголовки на новий рядок
+          .replace(/\s+(План відповіді:|Увага:|Безпека[^:]*:|Дозування[^:]*:|Контроль[^:]*:|Методи:|Вправи:|ОМВ[^:]*:|ДЗ:|Засоби:|Прогресія:|Індивідуалізація:|Оцінювання:|Переваги:|Види:|Мета:|Заборона:)/g, '\n$1')
+          // Переносимо кожне визначення («Термін — ...») після крапки/знака оклику на новий рядок
+          .replace(/([.!?])\s+([А-ЯІЇЄҐA-Z][а-яіїєґa-zА-ЯІЇЄҐA-Z0-9\s/’'-]{1,36}?\s—\s)/g, '$1\n$2')
+          .split('\n')
+          .map(line => line.trim())
+          .filter(Boolean);
+      };
+
+      const renderParagraphs = (s) => splitLines(s).map(line => `<p>${highlightInline(line)}</p>`).join('');
+
+      // Якщо є нумеровані пункти 1) ... 2) ...
+      const parts = safe.split(/(?=\b\d+\)\s)/);
+      if (parts.length > 1) {
+        let html = '';
+        const listItems = [];
+        parts.forEach(part => {
+          const trimmed = part.trim();
+          const m = trimmed.match(/^(\d+\))\s+([\s\S]+)$/);
+          if (m) {
+            listItems.push(`<li><span class="md-num" style="color:${accent};">${m[1]}</span>${splitLines(m[2]).map(highlightInline).join('<br>')}</li>`);
+          } else if (trimmed) {
+            html += renderParagraphs(trimmed);
+          }
+        });
+        if (listItems.length) {
+          html += `<ul class="md-list">${listItems.join('')}</ul>`;
+        }
+        return html;
+      }
+
+      return renderParagraphs(safe);
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const searchStatus = document.getElementById('searchStatus');
+    const questionSelect = document.getElementById('questionSelect');
+
+    window.EXAM_QUESTIONS.forEach(q => {
+      const opt = document.createElement('option');
+      opt.value = String(q.id);
+      const shortTitle = q.title.length > 42 ? q.title.slice(0, 42) + '…' : q.title;
+      opt.textContent = `№${q.id}. ${shortTitle}`;
+      questionSelect.appendChild(opt);
+    });
+
+    function renderList() {
+      const selectedId = questionSelect.value;
+      const rawQuery = searchInput.value.trim();
+      clearBtn.style.display = (rawQuery || selectedId !== 'all') ? 'inline-block' : 'none';
+      const normQuery = normalizeText(rawQuery);
+      const container = document.getElementById('listContainer');
+
+      let results = [];
+
+      if (selectedId !== 'all') {
+        const found = window.EXAM_QUESTIONS.find(q => String(q.id) === selectedId);
+        if (found) results = [{ q: found, score: 100 }];
+        searchStatus.textContent = `Обрано питання №${selectedId}`;
+      } else if (!normQuery) {
+        results = window.EXAM_QUESTIONS.map(q => ({ q, score: 0 }));
+        searchStatus.textContent = '';
+      } else {
+        const tokens = normQuery.split(' ').filter(t => t && !STOP_WORDS.has(t));
+        const activeTokens = tokens.length ? tokens : normQuery.split(' ');
+
+        window.EXAM_QUESTIONS.forEach(q => {
+          const titleNorm = normalizeText(q.title);
+          const simpleNorm = normalizeText(q.simple);
+          const outlineNorm = normalizeText((q.outline || []).join(' ') + ' ' + (q.tip || ''));
+          const fullText = `${q.id} ${titleNorm} ${simpleNorm} ${outlineNorm}`;
+
+          let score = 0;
+          let matchedTokens = 0;
+
+          if (String(q.id) === normQuery) score += 100;
+          if (titleNorm.includes(normQuery)) score += 40;
+          if (simpleNorm.includes(normQuery)) score += 25;
+
+          activeTokens.forEach(tok => {
+            const variants = expandToken(tok);
+            let tokHit = false;
+            if (titleNorm.includes(tok)) { score += 12; tokHit = true; }
+            else if (simpleNorm.includes(tok)) { score += 8; tokHit = true; }
+            else if (fullText.includes(tok)) { score += 5; tokHit = true; }
+            else {
+              for (const v of variants) {
+                if (titleNorm.includes(v)) { score += 7; tokHit = true; break; }
+                if (simpleNorm.includes(v)) { score += 5; tokHit = true; break; }
+                if (outlineNorm.includes(v)) { score += 3; tokHit = true; break; }
+              }
+            }
+            if (tokHit) matchedTokens++;
+          });
+
+          // Якщо знайдено хоча б половину ключових слів (або всі для 1-2 слів)
+          const minRequired = activeTokens.length <= 2 ? activeTokens.length : Math.ceil(activeTokens.length * 0.5);
+          if (matchedTokens >= minRequired && score > 0) {
+            score += matchedTokens * 10;
+            results.push({ q, score });
+          }
+        });
+
+        results.sort((a, b) => b.score - a.score || a.q.id - b.q.id);
+        searchStatus.textContent = `Знайдено: ${results.length} з 90`;
+      }
+
+      container.innerHTML = '';
+      if (results.length === 0) {
+        container.innerHTML = `<div class="empty-state">Нічого не знайдено. Спробуй 1–2 головних слова (напр. «сила», «зір», «експеримент»).</div>`;
+        return;
+      }
+
+      results.forEach(({ q }) => {
+        const blkInfo = getBlockInfo(q.block);
+        const accent = blkInfo.color || '#2563eb';
+        const card = document.createElement('div');
+        card.className = 'qa-card';
+        card.innerHTML = `
+          <div class="qa-meta">
+            <span class="q-num" style="color:${accent};">№${q.id}</span>
+            <span class="badge" style="background:${accent};">${blkInfo.name}</span>
+          </div>
+          <div class="q-title">${q.title}</div>
+          <div class="q-answer" style="border-left-color:${accent}; background:${accent}10;">
+            ${formatMarkdown(q.simple || q.outline.join(' '), accent)}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener('input', () => {
+      if (questionSelect.value !== 'all') questionSelect.value = 'all';
+      renderList();
+    });
+    questionSelect.addEventListener('change', () => {
+      if (questionSelect.value !== 'all') searchInput.value = '';
+      renderList();
+    });
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      questionSelect.value = 'all';
+      renderList();
+    });
+
+    renderList();
+  </script>
+</body>
+</html>
